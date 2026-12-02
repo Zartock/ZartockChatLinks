@@ -1,0 +1,7 @@
+## Interface: 16001
+## Title: Zartock Chat Links
+## Notes: Makes web links in chat clickable. Click one to get a box with the link selected, ready for Ctrl+C. /zcl for options.
+## Version: 0.1.0
+## SavedVariables: ZartockChatLinksDB
+
+Core.lua

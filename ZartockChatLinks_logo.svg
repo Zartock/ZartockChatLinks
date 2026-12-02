@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <!-- Wobbles every edge a little, so lines look inked by hand -->
+    <filter id="handDrawn" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="7" result="wobble"/>
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="6" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+
+    <!-- Paper/paint grain laid over the whole icon -->
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="3"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0.9 0 0 0 -0.25"/>
+    </filter>
+    <filter id="blotches" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="11"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.4  0 0 0 0 0.7  0 0 0 0 1  1.6 0 0 0 -0.75"/>
+    </filter>
+    <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <!-- Where the left link passes over the right one -->
+    <clipPath id="overlap">
+      <rect x="236" y="150" width="90" height="86"/>
+    </clipPath>
+    <clipPath id="inFrame">
+      <rect x="36" y="36" width="440" height="440"/>
+    </clipPath>
+  </defs>
+
+  <!-- Frame: flat tones, worn rather than polished -->
+  <rect width="512" height="512" fill="#120a06"/>
+  <rect x="7" y="7" width="498" height="498" fill="#9c7430"/>
+  <path d="M7 7 H505 L476 36 H36 V476 L7 505 Z" fill="#d2a850"/>
+  <path d="M505 505 H7 L36 476 H476 V36 L505 7 Z" fill="#5f4217"/>
+  <path d="M14 14 H300 M14 14 V210" stroke="#f0d68c" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <!-- nicks and scratches -->
+  <g stroke="#3a260c" stroke-width="3" stroke-linecap="round" fill="none">
+    <path d="M118 12 l9 14"/>
+    <path d="M371 17 l-5 11 M379 15 l-3 8"/>
+    <path d="M17 322 l12 6"/>
+    <path d="M489 152 l-9 9"/>
+    <path d="M214 487 l7 10 M226 489 l3 6"/>
+    <path d="M492 402 l-10 4"/>
+  </g>
+  <rect x="32" y="32" width="448" height="448" fill="#120a06"/>
+
+  <!-- Backdrop: flat colour with a few loose brush strokes -->
+  <rect x="36" y="36" width="440" height="440" fill="#13202e"/>
+  <g clip-path="url(#inFrame)">
+    <g filter="url(#handDrawn)">
+      <path d="M36 360 C120 318 190 372 262 344 C340 314 410 352 476 322 V476 H36 Z" fill="#1c3248"/>
+      <path d="M36 420 C110 396 200 438 290 410 C370 386 430 420 476 402 V476 H36 Z" fill="#24456a"/>
+      <path d="M60 300 C100 290 130 296 168 286" stroke="#1a2c40" stroke-width="10" fill="none" stroke-linecap="round"/>
+      <path d="M352 268 C392 262 420 270 456 258" stroke="#1a2c40" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <path d="M70 92 C120 80 150 90 196 76" stroke="#0c1520" stroke-width="12" fill="none" stroke-linecap="round"/>
+    </g>
+    <rect x="36" y="36" width="440" height="440" filter="url(#blotches)" opacity="0.18"/>
+
+    <g filter="url(#handDrawn)" stroke-linejoin="round" stroke-linecap="round">
+      <!-- Speech bubble -->
+      <g stroke="#120a06">
+        <path d="M120 96 H392 C424 96 440 112 440 144 V300 C440 332 424 348 392 348 H214 L124 422 L146 348 H120 C88 348 72 332 72 300 V144 C72 112 88 96 120 96 Z" fill="#e6cf98" stroke-width="10"/>
+        <path d="M80 270 V300 C80 326 94 340 120 340 H156 L140 398 L212 340 H392 C418 340 432 326 432 300 V270 Z" fill="#c9a764" stroke="none"/>
+        <path d="M110 116 H300" stroke="#f7ebc4" stroke-width="7" fill="none"/>
+        <!-- scribbled lines of chat, in link blue -->
+        <path d="M112 150 H232 M262 150 H304" stroke="#3f7fc4" stroke-width="10" fill="none"/>
+        <path d="M112 306 H190 M330 306 H398" stroke="#3f7fc4" stroke-width="10" fill="none"/>
+      </g>
+
+      <!-- Chain link, two links hooked together -->
+      <g transform="rotate(-32 256 228)">
+        <g>
+          <rect x="110" y="186" width="176" height="84" rx="42" fill="none" stroke="#120a06" stroke-width="40"/>
+          <rect x="110" y="186" width="176" height="84" rx="42" fill="none" stroke="#7d848c" stroke-width="26"/>
+          <path d="M150 178 H246 C270 178 286 190 292 204" fill="none" stroke="#d5dade" stroke-width="7"/>
+          <path d="M140 278 H230" fill="none" stroke="#4a4f56" stroke-width="7"/>
+        </g>
+        <g>
+          <rect x="226" y="186" width="176" height="84" rx="42" fill="none" stroke="#120a06" stroke-width="40"/>
+          <rect x="226" y="186" width="176" height="84" rx="42" fill="none" stroke="#7d848c" stroke-width="26"/>
+          <path d="M266 178 H362 C386 178 402 190 408 204" fill="none" stroke="#d5dade" stroke-width="7"/>
+          <path d="M256 278 H346" fill="none" stroke="#4a4f56" stroke-width="7"/>
+        </g>
+        <g clip-path="url(#overlap)">
+          <rect x="110" y="186" width="176" height="84" rx="42" fill="none" stroke="#120a06" stroke-width="40"/>
+          <rect x="110" y="186" width="176" height="84" rx="42" fill="none" stroke="#7d848c" stroke-width="26"/>
+          <path d="M150 178 H246 C270 178 286 190 292 204" fill="none" stroke="#d5dade" stroke-width="7"/>
+          <path d="M140 278 H230" fill="none" stroke="#4a4f56" stroke-width="7"/>
+        </g>
+      </g>
+
+      <!-- Click sparkle -->
+      <g fill="#f4cf74" stroke="#120a06" stroke-width="5">
+        <path d="M404 384 l10 -26 l10 26 l26 10 l-26 10 l-10 26 l-10 -26 l-26 -10 z"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- Grain over everything -->
+  <rect width="512" height="512" filter="url(#grain)" opacity="0.22"/>
+</svg>
